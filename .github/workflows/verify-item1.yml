@@ -1,0 +1,24 @@
+name: verify-item1
+on:
+  push:
+    branches: [ci/**]
+  workflow_dispatch:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.4.0"
+      - run: bun install
+      - name: ai provider tests
+        working-directory: packages/ai
+        run: bun test test/anthropic-truncated-toolcall.test.ts
+      - name: agent loop tests
+        working-directory: packages/agent
+        run: bun test test/agent-loop-anthropic-truncated-toolcall.test.ts test/agent-loop-truncated-toolcall.test.ts test/tool-dispatch-identity.test.ts
