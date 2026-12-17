@@ -1,5 +1,7 @@
 name: verify-item2
-on: workflow_dispatch
+on:
+  push:
+    branches: [ci/**]
 jobs:
   test:
     strategy:
