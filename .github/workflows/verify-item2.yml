@@ -1,0 +1,23 @@
+name: verify-item2
+on:
+  push:
+    branches: [ci/**]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.4.0"
+      - run: bun install
+      - name: build natives
+        run: bun --cwd=packages/natives run build
+      - name: broker host storage regression
+        working-directory: packages/coding-agent
+        run: bun test test/sdk-broker-host-session-storage.test.ts test/sdk-lifecycle-host-session-storage.test.ts test/session-manager-host-storage.test.ts
