@@ -18,6 +18,10 @@ jobs:
       - run: bun install
       - name: build natives
         run: bun --cwd=packages/natives run build
-      - name: broker host storage regression
+      - name: broker host storage regression (core three)
         working-directory: packages/coding-agent
-        run: bun test test/sdk-broker-host-session-storage.test.ts test/sdk-lifecycle-host-session-storage.test.ts test/session-manager-host-storage.test.ts test/host-session-storage-provenance.test.ts
+        run: bun test test/sdk-broker-host-session-storage.test.ts test/sdk-lifecycle-host-session-storage.test.ts test/session-manager-host-storage.test.ts
+      - name: host-session-storage-provenance (maintainer-added)
+        if: always()
+        working-directory: packages/coding-agent
+        run: bun test test/host-session-storage-provenance.test.ts
